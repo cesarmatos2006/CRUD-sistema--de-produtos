@@ -47,4 +47,20 @@ async function deletar(id) {
 }
 
 async function editar(id) {
+    const nome = prompt("Novo nome:");
+    const preco = parseFloat(prompt("Novo preco"));
+    const categoria = prompt("Nova categoria:");
+
+    if(!nome || preco <= 0) {
+        alert("Dados invalidos");
+        return;
+    }
+
+    await fetch(`https://localhost:3000/produtos/${id}`, {
+        method: "PUT",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({nome, preco, categoria})
+    });
+
+    listarProdutos();
 }

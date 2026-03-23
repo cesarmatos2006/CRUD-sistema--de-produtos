@@ -11,15 +11,15 @@ app.use(express.static("public"));
 const db = new sqlite3.Database("database.db");
 
 db.run (`
-    CREAT TABLE IF NOT EXISTS prudutos (
-    id INTEGER PRIMARY KET AUTOINCREMENT,
+    CREATE TABLE IF NOT EXISTS produtos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT,
     preco REAL,
     categoria TEXT
     )`
 );
 
-app.post("/pruduto", (req,res) => {
+app.post("/prudutos", (req,res) => {
     const {nome, preco, categoria} = req.body;
 
     if(!nome || preco <= 0) {
@@ -37,7 +37,7 @@ app.post("/pruduto", (req,res) => {
     );
 });
 
-app.get("/produto", (req,res) => {
+app.get("/produtos", (req,res) => {
     db.all("SELECT * FROM produtos", [], (err, rows) => {
         if(err) return res.status(500).json(err);
         res.json(rows);
@@ -63,7 +63,7 @@ app.delete("/produtos/:id", (req,res) => {
 
     db.run("DELETE FROM produtos WHERE id = ?", id, function(err) {
         if(err) return res.status(500).json(err);
-        res.json({ deletado: this.change });
+        res.json({ deletado: this.changes });
     });
 });
 
